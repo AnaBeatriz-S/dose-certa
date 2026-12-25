@@ -1,7 +1,6 @@
--- Ativação mandatória de integridade referencial no SQLite
+
 PRAGMA foreign_keys = ON;
 
--- Tabela 1: medicamento
 CREATE TABLE IF NOT EXISTS medicamento (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     nome TEXT NOT NULL,
@@ -20,7 +19,6 @@ CREATE TABLE IF NOT EXISTS medicamento (
     criado_em TEXT NOT NULL DEFAULT (datetime('now', 'localtime'))
 );
 
--- Tabela 2: horario_agendado
 CREATE TABLE IF NOT EXISTS horario_agendado (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     medicamento_id INTEGER NOT NULL,
@@ -31,7 +29,6 @@ CREATE TABLE IF NOT EXISTS horario_agendado (
     FOREIGN KEY (medicamento_id) REFERENCES medicamento(id) ON DELETE CASCADE
 );
 
--- Tabela 3: registro_dose
 CREATE TABLE IF NOT EXISTS registro_dose (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     medicamento_id INTEGER NOT NULL,
